@@ -7,8 +7,10 @@ A simple aquarium project made for my port series
 - Clean tank button clears the tank of all leftover food
 
 ## How to run it(choose one):
-1. Go to the [Live Demo]() (recommended)
+1. Go to the [Live Demo](https://mfbaohcmon.github.io/AquaPort-Port1/) (recommended)
 2. Download the [Repository](https://github.com/MFBAOHCMON/AquaPort-Port1) and run the index.html file by double clicking it
+
+<img width="465" height="377" alt="image" src="https://github.com/user-attachments/assets/9c976b1a-5143-4385-801a-feb387dd3fef" />
 
 ## What is the port series?
 
