@@ -4,31 +4,20 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Hacker!</title>
+ <title>AquaPort</title>
  <style>
   body {
    margin: 0;
    padding: 20px;
-   background: black;
-   color: #00ff00;
+   background: #e0f7fa;
    font-family: 'Courier New', monospace;
+   text-align: center;
   }
 
-  #code {
-   white-space: pre-wrap;
-   word-break: break-all;
-  }
-
-  #barWrap {
-   border: 1px solid #00ff00;
-   height: 25px;
-   margin: 15px 0;
-  }
-
-  #bar {
-   background: #00ff00;
-   height: 100%;
-   width: 0%;
+  canvas {
+   background: linear-gradient(#4fc3f7, #0277bd);
+   border: 3px solid white;
+   border-radius: 10px;
   }
 
   #port {
@@ -38,79 +27,94 @@
   }
 
   #link {
-   color: lime;
+   color: black;
   }
 
   button {
    font-family: inherit;
-   background: black;
-   color: #00ff00;
-   border: 1px solid #00ff00;
-   padding: 10px;
+   font-weight: 900;
+   padding: 10px 18px;
+   margin: 5px;
    cursor: pointer;
   }
  </style>
 </head>
 
 <body>
- <h1>> HACKER.EXE</h1>
- <button id="port" >
+ <h1>AquaPort - Port1</h1>
+ <button class="port" >
   <a href = "./port.html" id="link">
    +---------+
    PORT SERIES
    +---------+
   </a>
  </button>
- <p>press any keys...</p>
- <div id="barWrap">
-  <div id="bar"></div>
- </div>
- <p id="percent">0%</p>
- <div id="code"></div>
+ <p>click water to drop food</p>
+ <canvas id="tank" width="600" height="400"></canvas>
  <br>
- <button id="resetBtn">RESET</button>
+ <button id="addBtn">ADD FISH</button>
+ <button id="cleanBtn">CLEAN TANK</button>
+ <div class="credit">made by MFBAOHCMON :3</div>
 
  <script>
-  const lines = [
-   'connecting to mainframe...',
-   'bypassing firewall [OK]',
-   'injecting payload 0x4F2A',
-   'downloading passwords.txt',
-   'sudo rm -rf homework',
-   'decrypting secret files',
-   'uploading virus.exe',
-   'IP traced: 127.0.0.1',
-   ''
-  ]
+  const c = document.getElementById('tank')
+  const ctx = c.getContext('2d')
 
-  let i = 0
-  let progress = 0
+  let fish = []
+  let food = []
+  const fishes = ['><(((o)', '><(o)', '><((o)']
 
-  document.addEventListener('keydown', () => {
-   if (progress >= 100) return
+  function addFish() {
+   fish.push({
+    x: Math.random() * 550,
+    y: Math.random() * 350,
+    vx: (Math.random() - 0.5) * 2,
+    vy: (Math.random() - 0.5) * 1,
+    emoji: fishes[Math.floor(Math.random() * fishes.length)]
+   })
+  }
 
-   document.getElementById('code').textContent += lines[i % lines.length] + '\n'
-   i++
-   progress += 2
-   if (progress > 100) progress = 100
-
-   document.getElementById('bar').style.width = progress + '%'
-   document.getElementById('percent').textContent = progress + '%'
-
-   if (progress === 100) {
-    document.getElementById('code').textContent += '\n*** ACCESS GRANTED ***\n'
-   }
-
-   window.scrollTo(0, document.body.scrollHeight)
+  c.addEventListener('click', (e) => {
+   const rect = c.getBoundingClientRect()
+   food.push({ x: e.clientX - rect.left, y: e.clientY - rect.top })
   })
 
-  document.getElementById('resetBtn').addEventListener('click', () => {
-   i = 0
-   progress = 0
-   document.getElementById('code').textContent = ''
-   document.getElementById('bar').style.width = '0%'
-   document.getElementById('percent').textContent = '0%'
+  document.getElementById('addBtn').addEventListener('click', addFish)
+  document.getElementById('cleanBtn').addEventListener('click', () => {
+   food = []
   })
+
+  for (let i = 0; i < 6; i++) {
+   addFish()
+  }
+
+  function loop() {
+   requestAnimationFrame(loop)
+   ctx.clearRect(0, 0, 600, 400)
+
+   ctx.font = '16px Arial'
+   food.forEach(f => {
+    ctx.fillText('•', f.x, f.y)
+    f.y += 0.5
+   })
+
+   ctx.font = '32px Arial'
+   fish.forEach(one => {
+    if (food.length > 0) {
+     one.x += (food[0].x - one.x) * 0.02
+     one.y += (food[0].y - one.y) * 0.02
+     if (Math.abs(one.x - food[0].x) < 20 && Math.abs(one.y - food[0].y) < 20) food.shift()
+    } else {
+     one.x += one.vx
+     one.y += one.vy
+     if (one.x < 0 || one.x > 570) one.vx = -one.vx
+     if (one.y < 0 || one.y > 370) one.vy = -one.vy
+    }
+    ctx.fillText(one.emoji, one.x, one.y)
+   })
+  }
+
+  loop()
  </script>
 </body>
 
