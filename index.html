@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Hacker!</title>
+ <style>
+  body {
+   margin: 0;
+   padding: 20px;
+   background: black;
+   color: #00ff00;
+   font-family: 'Courier New', monospace;
+  }
+
+  #code {
+   white-space: pre-wrap;
+   word-break: break-all;
+  }
+
+  #barWrap {
+   border: 1px solid #00ff00;
+   height: 25px;
+   margin: 15px 0;
+  }
+
+  #bar {
+   background: #00ff00;
+   height: 100%;
+   width: 0%;
+  }
+
+  #port {
+   font-size: 13px;
+   letter-spacing: 2px;
+   opacity: 0.7;
+  }
+
+  #link {
+   color: lime;
+  }
+
+  button {
+   font-family: inherit;
+   background: black;
+   color: #00ff00;
+   border: 1px solid #00ff00;
+   padding: 10px;
+   cursor: pointer;
+  }
+ </style>
+</head>
+
+<body>
+ <h1>> HACKER.EXE</h1>
+ <button id="port" >
+  <a href = "./port.html" id="link">
+   +---------+
+   PORT SERIES
+   +---------+
+  </a>
+ </button>
+ <p>press any keys...</p>
+ <div id="barWrap">
+  <div id="bar"></div>
+ </div>
+ <p id="percent">0%</p>
+ <div id="code"></div>
+ <br>
+ <button id="resetBtn">RESET</button>
+
+ <script>
+  const lines = [
+   'connecting to mainframe...',
+   'bypassing firewall [OK]',
+   'injecting payload 0x4F2A',
+   'downloading passwords.txt',
+   'sudo rm -rf homework',
+   'decrypting secret files',
+   'uploading virus.exe',
+   'IP traced: 127.0.0.1',
+   ''
+  ]
+
+  let i = 0
+  let progress = 0
+
+  document.addEventListener('keydown', () => {
+   if (progress >= 100) return
+
+   document.getElementById('code').textContent += lines[i % lines.length] + '\n'
+   i++
+   progress += 2
+   if (progress > 100) progress = 100
+
+   document.getElementById('bar').style.width = progress + '%'
+   document.getElementById('percent').textContent = progress + '%'
+
+   if (progress === 100) {
+    document.getElementById('code').textContent += '\n*** ACCESS GRANTED ***\n'
+   }
+
+   window.scrollTo(0, document.body.scrollHeight)
+  })
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+   i = 0
+   progress = 0
+   document.getElementById('code').textContent = ''
+   document.getElementById('bar').style.width = '0%'
+   document.getElementById('percent').textContent = '0%'
+  })
+ </script>
+</body>
+
+</html>
